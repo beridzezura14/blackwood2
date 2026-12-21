@@ -76,21 +76,21 @@ export default function Footer() {
           <p>© 2026 Blackwood. All rights reserved.</p>
 
           <div className="flex flex-wrap gap-5">
-            <a href="#" className="transition hover:text-white">
+            <a className="transition hover:text-white">
               Privacy
             </a>
 
-            <a href="#" className="transition hover:text-white">
+            <a className="transition hover:text-white">
               Terms
             </a>
 
-            <a href="#" className="transition hover:text-white">
+            <a className="transition hover:text-white">
               Cookies
             </a>
           </div>
 
           <a
-            href="#"
+            href="#top"
             className="transition hover:text-white"
           >
             Back to top ↑
@@ -100,6 +100,14 @@ export default function Footer() {
     </footer>
   );
 }
+
+const footerLinks: Partial<Record<string, string>> = {
+  Seating: "/products?category=Seating",
+  Tables: "/products?category=Tables",
+  Lighting: "/products?category=Lighting",
+  About: "/about",
+  Contact: "/#contact",
+};
 
 function FooterColumn({
   title,
@@ -118,7 +126,7 @@ function FooterColumn({
         {links.map((link) => (
           <li key={link}>
             <a
-              href="#"
+              href={footerLinks[link]}
               className="text-[13px] text-white/65 transition hover:text-white"
             >
               {link}

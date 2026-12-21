@@ -62,11 +62,11 @@ export default function Contact() {
                 </p>
 
                 <div className="flex gap-5 text-[13px]">
-                  <a href="#" className="transition hover:opacity-50">
+                  <a className="transition hover:opacity-50">
                     Instagram
                   </a>
 
-                  <a href="#" className="transition hover:opacity-50">
+                  <a className="transition hover:opacity-50">
                     Pinterest
                   </a>
                 </div>

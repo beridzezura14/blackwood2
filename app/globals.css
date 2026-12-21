@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+html {
+  --header-compact-height: 4.5rem;
+  scroll-padding-top: calc(var(--header-compact-height) + 1rem);
+}
+
+/* Keep the sticky product photo below the fixed header. */
+main article > img.md\:sticky {
+  top: calc(var(--header-compact-height) + 1rem);
+}
+
 *{
     scroll-behavior: smooth;
 }

@@ -2,198 +2,49 @@
 
 import { useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
+import { useHydrated } from "../components/useHydrated";
+import Dropdown from "./Dropdown";
+import { products } from "./products";
 
-const products = [
-  {
-    id: 1,
-    name: "Linea Side Chair",
-    category: "Seating",
-    material: "Oak",
-    price: 280,
-    image:
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 2,
-    name: "Mono Coffee Table",
-    category: "Tables",
-    material: "Walnut",
-    price: 460,
-    image:
-      "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 3,
-    name: "Arc Lounge",
-    category: "Seating",
-    material: "Fabric",
-    price: 690,
-    image:
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 4,
-    name: "Stem Table Lamp",
-    category: "Lighting",
-    material: "Metal",
-    price: 210,
-    image:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 5,
-    name: "Frame Armchair",
-    category: "Seating",
-    material: "Oak",
-    price: 530,
-    image:
-      "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 6,
-    name: "Forma Dining Table",
-    category: "Tables",
-    material: "Oak",
-    price: 880,
-    image:
-      "https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 7,
-    name: "Noma Lounge Chair",
-    category: "Seating",
-    material: "Leather",
-    price: 760,
-    image:
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 8,
-    name: "Kora Dining Chair",
-    category: "Seating",
-    material: "Walnut",
-    price: 320,
-    image:
-      "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 9,
-    name: "Terra Side Table",
-    category: "Tables",
-    material: "Oak",
-    price: 350,
-    image:
-      "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 10,
-    name: "Aero Floor Lamp",
-    category: "Lighting",
-    material: "Metal",
-    price: 430,
-    image:
-      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 11,
-    name: "Halo Pendant",
-    category: "Lighting",
-    material: "Glass",
-    price: 290,
-    image:
-      "https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 12,
-    name: "Axis Console",
-    category: "Tables",
-    material: "Walnut",
-    price: 640,
-    image:
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 13,
-    name: "Riva Sofa",
-    category: "Seating",
-    material: "Fabric",
-    price: 980,
-    image:
-      "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 14,
-    name: "Noir Cabinet",
-    category: "Storage",
-    material: "Walnut",
-    price: 850,
-    image:
-      "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 15,
-    name: "Mori Sideboard",
-    category: "Storage",
-    material: "Oak",
-    price: 790,
-    image:
-      "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 16,
-    name: "Curve Stool",
-    category: "Seating",
-    material: "Oak",
-    price: 240,
-    image:
-      "https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 17,
-    name: "Orb Table Lamp",
-    category: "Lighting",
-    material: "Glass",
-    price: 260,
-    image:
-      "https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 18,
-    name: "Slate Coffee Table",
-    category: "Tables",
-    material: "Stone",
-    price: 720,
-    image:
-      "https://images.unsplash.com/photo-1565791380713-1756b9a05343?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 19,
-    name: "Nest Bookshelf",
-    category: "Storage",
-    material: "Oak",
-    price: 610,
-    image:
-      "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 20,
-    name: "Forma Bench",
-    category: "Seating",
-    material: "Fabric",
-    price: 480,
-    image:
-      "https://images.unsplash.com/photo-1550226891-ef816aed4a98?auto=format&fit=crop&w=900&q=85",
-  },
+const categories = ["All", ...new Set(products.map((product) => product.category))];
+const materials = ["All", ...new Set(products.map((product) => product.material))];
+const materialOptions = materials.map((value) => ({ value, label: value }));
+const sortOptions = [
+  { value: "featured", label: "Featured" },
+  { value: "price-low", label: "Price: Low to high" },
+  { value: "price-high", label: "Price: High to low" },
+  { value: "name", label: "Name" },
 ];
-
-const categories = ["All", "Seating", "Tables", "Lighting"];
-const materials = ["All", "Oak", "Walnut", "Fabric", "Metal"];
+const prices = products.map((product) => product.price);
+const minimumPrice = Math.min(...prices);
+const maximumPrice = Math.max(...prices);
 
 export default function ProductsPage() {
-  const [category, setCategory] = useState("All");
+  const hydrated = useHydrated();
+  const [selectedCategory, setCategory] = useState(() => {
+    if (typeof window === "undefined") return "All";
+    const requested = new URLSearchParams(window.location.search).get("category");
+    return requested && categories.includes(requested) ? requested : "All";
+  });
+  const category = hydrated ? selectedCategory : "All";
   const [material, setMaterial] = useState("All");
   const [sort, setSort] = useState("featured");
-  const [maxPrice, setMaxPrice] = useState(1000);
+  const [maxPrice, setMaxPrice] = useState(maximumPrice);
+  const [filtersOpen, setFiltersOpen] = useState(true);
+  const canReset =
+    category !== "All" || material !== "All" || maxPrice !== maximumPrice || sort !== "featured";
+
+  function resetFilters() {
+    setCategory("All");
+    setMaterial("All");
+    setMaxPrice(maximumPrice);
+    setSort("featured");
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("category")) {
+      url.searchParams.delete("category");
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }
 
   const filteredProducts = useMemo(() => {
     let result = products.filter((product) => {
@@ -251,7 +102,11 @@ export default function ProductsPage() {
           </div>
 
           {/* FILTERS */}
-          <div className="grid gap-8 border-b border-black/15 py-8 lg:grid-cols-[1fr_1fr_1fr_0.8fr]">
+          <div
+            id="catalog-filters"
+            hidden={!filtersOpen}
+            className="grid gap-8 border-b border-black/15 py-8 lg:grid-cols-[1fr_1fr_1fr_0.8fr]"
+          >
             
             {/* CATEGORY */}
             <FilterGroup title="Category">
@@ -259,6 +114,7 @@ export default function ProductsPage() {
                 {categories.map((item) => (
                   <button
                     key={item}
+                    aria-pressed={category === item}
                     onClick={() => setCategory(item)}
                     className={`border px-4 py-2 text-[10px] uppercase tracking-[0.15em] transition ${
                       category === item
@@ -274,24 +130,22 @@ export default function ProductsPage() {
 
             {/* MATERIAL */}
             <FilterGroup title="Material">
-              <select
+              <Dropdown
+                label="Material"
+                options={materialOptions}
                 value={material}
-                onChange={(e) => setMaterial(e.target.value)}
-                className="w-full border-b border-black/20 bg-transparent pb-3 text-[13px] outline-none"
-              >
-                {materials.map((item) => (
-                  <option key={item}>{item}</option>
-                ))}
-              </select>
+                onChange={setMaterial}
+              />
             </FilterGroup>
 
             {/* PRICE */}
             <FilterGroup title={`Price up to $${maxPrice}`}>
               <input
                 type="range"
-                min="200"
-                max="1000"
-                step="50"
+                aria-label="Price up to"
+                min={minimumPrice}
+                max={maximumPrice}
+                step={1}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 className="w-full accent-black"
@@ -300,28 +154,41 @@ export default function ProductsPage() {
 
             {/* SORT */}
             <FilterGroup title="Sort by">
-              <select
+              <Dropdown
+                label="Sort by"
+                options={sortOptions}
                 value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="w-full border-b border-black/20 bg-transparent pb-3 text-[13px] outline-none"
-              >
-                <option value="featured">Featured</option>
-                <option value="price-low">Price: Low to high</option>
-                <option value="price-high">Price: High to low</option>
-                <option value="name">Name</option>
-              </select>
+                onChange={setSort}
+              />
             </FilterGroup>
           </div>
 
           {/* RESULT COUNT */}
           <div className="flex items-center justify-between py-7">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-black/40">
-              {filteredProducts.length} products
+            <p role="status" className="text-[11px] uppercase tracking-[0.18em] text-black/40">
+              {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
             </p>
 
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-black/40">
-              <SlidersHorizontal size={14} />
-              Filters
+            <div className="flex items-center gap-4">
+              {canReset && filteredProducts.length > 0 && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="border-b border-black text-[10px] uppercase tracking-[0.18em]"
+                >
+                  Reset filters
+                </button>
+              )}
+              <button
+                type="button"
+                aria-controls="catalog-filters"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((open) => !open)}
+                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-black/40"
+              >
+                <SlidersHorizontal size={14} />
+                Filters
+              </button>
             </div>
           </div>
 
@@ -370,11 +237,7 @@ export default function ProductsPage() {
               </p>
 
               <button
-                onClick={() => {
-                  setCategory("All");
-                  setMaterial("All");
-                  setMaxPrice(1000);
-                }}
+                onClick={resetFilters}
                 className="mt-6 border-b border-black text-[10px] uppercase tracking-[0.18em]"
               >
                 Reset filters

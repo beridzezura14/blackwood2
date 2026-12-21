@@ -37,7 +37,7 @@ export default function BrandStory() {
             </p>
 
             <a
-              href="#"
+              href="/about"
               className="group mt-8 flex w-fit items-center gap-4 border-b border-black/25 pb-2 text-[10px] uppercase tracking-[0.18em] transition hover:border-black"
             >
               Discover our story

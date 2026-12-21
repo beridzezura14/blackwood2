@@ -1,5 +1,6 @@
 "use client";
 
+import { useCart } from "./Cart";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -50,6 +51,8 @@ const products = [
 ];
 
 export default function NewArrivals() {
+  const { quickAdd } = useCart();
+
   return (
     <section className="overflow-hidden bg-[#171714] py-24 text-white lg:py-32">
       <div className="mx-auto max-w-[1800px] px-6 md:px-10 lg:px-14">
@@ -116,7 +119,7 @@ export default function NewArrivals() {
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <article className="group">
+              <article className="group relative">
 
                 {/* IMAGE */}
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#262622]">
@@ -133,8 +136,9 @@ export default function NewArrivals() {
                   {/* ADD TO CART */}
                   <button
                     type="button"
+                    onClick={() => quickAdd(String(product.id))}
                     className="
-                      absolute bottom-5 right-5
+                      absolute z-20 bottom-5 right-5
                       flex h-12 w-12
                       translate-y-3
                       items-center justify-center
@@ -161,7 +165,9 @@ export default function NewArrivals() {
                     </p>
 
                     <h3 className="font-unbounded text-[13px] font-medium uppercase tracking-[-0.035em] text-white">
-                      {product.name}
+                      <a href={`/products/${product.id}`} className="after:absolute after:inset-0 after:z-10">
+                        {product.name}
+                      </a>
                     </h3>
                   </div>
 

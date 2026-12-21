@@ -1,36 +1,15 @@
 "use client";
 
+import Link from "next/link";
+import { useCart } from "./Cart";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 
-const products = [
-  {
-    id: 1,
-    name: "Form Lounge Chair",
-    category: "Seating",
-    price: 620,
-    image:
-      "https://images.unsplash.com/photo-1684165610413-2401399e0e59?auto=format&fit=crop&w=1200&q=85",
-  },
-  {
-    id: 2,
-    name: "Ekam Lounge Chair",
-    category: "Seating",
-    price: 740,
-    image:
-      "https://www.thestylemate.com/wp-content/uploads/aman_interiors_-_ekam_lounge_chair_campaign_1.jpg",
-  },
-{
-  id: 3,
-  name: "Noa Floor Light",
-  category: "Lighting",
-  price: 390,
-  image:
-    "https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=1200&q=85",
-},
-];
+import { featuredProducts as products } from "../products/featured";
 
 export default function FeaturedProducts() {
+  const { quickAdd } = useCart();
+
   return (
     <section
       id="products"
@@ -53,8 +32,8 @@ export default function FeaturedProducts() {
             </h2>
           </div>
 
-          <a
-            href="#"
+          <Link
+            href="/products"
             className="group flex w-fit items-center gap-4 text-[10px] uppercase tracking-[0.18em] text-white/60 transition hover:text-white"
           >
             View all products
@@ -63,7 +42,7 @@ export default function FeaturedProducts() {
               size={16}
               className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
             />
-          </a>
+          </Link>
         </div>
 
         {/* PRODUCTS */}
@@ -79,7 +58,7 @@ export default function FeaturedProducts() {
                 duration: 0.7,
                 delay: index * 0.08,
               }}
-              className="group"
+              className="group relative"
             >
 
               {/* IMAGE */}
@@ -99,8 +78,10 @@ export default function FeaturedProducts() {
                 {/* ADD BUTTON */}
                 <button
                   type="button"
+                  onClick={() => quickAdd(String(product.id))}
+                  aria-label={`Add ${product.name} to cart`}
                   className="
-                    absolute
+                    absolute z-20
                     bottom-5
                     right-5
                     flex
@@ -133,7 +114,9 @@ export default function FeaturedProducts() {
                   </p>
 
                   <h3 className="font-unbounded text-[14px] font-medium uppercase tracking-[-0.035em]">
-                    {product.name}
+                    <a href={`/products/${product.id}`} className="after:absolute after:inset-0 after:z-10">
+                      {product.name}
+                    </a>
                   </h3>
                 </div>
 
